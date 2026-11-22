@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit RPG — Квесты</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f1117">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/icon-192.png">
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚔️ Habit RPG</h1>
+    <nav>
+      <a href="/dashboard.html">📋 Задачи</a>
+      <a href="/quests.html" class="active">📜 Квесты</a>
+      <a href="/shop.html">🛒 Магазин</a>
+      <a href="/inventory.html">🎒 Инвентарь</a>
+      <a href="/achievements.html">🏆 Достижения</a>
+      <a href="/character.html">👤 Герой</a>
+      <a href="#" id="logout">Выйти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="spaced" style="margin-bottom:16px">
+        <h2 class="mt-0 mb-0">📜 Доска квестов</h2>
+      </div>
+      <div id="quests-list" class="shop-grid">
+        <p class="muted center">Загрузка…</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-root"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+  </script>
+  <script type="module" src="/js/quests.js"></script>
+</body>
+</html>

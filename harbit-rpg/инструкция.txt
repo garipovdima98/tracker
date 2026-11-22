@@ -1,0 +1,13 @@
+1.Установить Python 3.11+.
+
+2.Установить драйвер Access Database Engine (ACE).
+
+3.Создать папку data и положить туда базу habit_rpg.accdb (если ты её передаешь отдельно).
+
+4.Открыть терминал в папке проекта и выполнить:
+	bash
+	python -m venv .venv
+	.venv\Scripts\activate
+	pip install -r requirements.txt
+
+5.Запустить run.bat.

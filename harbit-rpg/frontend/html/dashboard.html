@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit RPG — Мои задачи</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f1117">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/icon-192.png">
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚔️ Habit RPG</h1>
+    <nav>
+      <a href="/dashboard.html" class="active">📋 Задачи</a>
+      <a href="/quests.html">📜 Квесты</a>
+      <a href="/shop.html">🛒 Магазин</a>
+      <a href="/inventory.html">🎒 Инвентарь</a>
+      <a href="/achievements.html">🏆 Достижения</a>
+      <a href="/character.html">👤 Герой</a>
+      <a href="#" id="logout">Выйти</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid" style="height: calc(100vh - 130px);">
+      <section class="card hero-card" id="hero-card" style="overflow-y: auto;">
+        <p class="muted">Загрузка…</p>
+      </section>
+
+      <section class="card" style="display: flex; flex-direction: column; overflow: hidden;">
+        <div class="spaced" style="margin-bottom:14px">
+          <h2 class="mt-0 mb-0">📋 Мои задачи</h2>
+          <button id="reset-day-btn" type="button" class="btn-sm">
+            🔄 Сбросить день
+          </button>
+        </div>
+
+        <form id="task-form" style="margin-bottom:16px">
+          <div class="field">
+            <label for="task-title">Новая задача</label>
+            <input id="task-title" placeholder="Например: попить воды" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="task-difficulty">Сложность</label>
+            <select id="task-difficulty">
+              <option value="easy">Легко (+10 опыта, +5 золота, −5 HP)</option>
+              <option value="medium">Средне (+25 опыта, +15 золота, −10 HP)</option>
+              <option value="hard">Сложно (+50 опыта, +40 золота, −20 HP)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-type">Тип задачи</label>
+            <select id="task-type">
+              <option value="daily">Ежедневная</option>
+              <option value="habit">Привычка</option>
+              <option value="one_time">Разовая</option>
+            </select>
+          </div>
+          <button class="btn-primary" type="submit">➕ Добавить задачу</button>
+        </form>
+
+        <ul id="task-list" style="list-style:none; padding:0; margin:0; overflow-y: auto; flex: 1;">
+          <li class="muted center" style="padding:20px">Загрузка…</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-root"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+  </script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

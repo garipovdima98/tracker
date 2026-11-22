@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit RPG — Вход</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f1117">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/icon-192.png">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="card auth-card">
+      <h1>⚔️ Habit RPG</h1>
+      <p class="sub" id="subtitle">Войдите, чтобы продолжить приключение</p>
+
+      <div id="error" class="error"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-login">Логин</label>
+          <input id="login-login" name="login" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn-primary" type="submit">Войти</button>
+      </form>
+
+      <form id="register-form" style="display:none">
+        <div class="field">
+          <label for="reg-login">Логин</label>
+          <input id="reg-login" name="login" required minlength="3" maxlength="50">
+        </div>
+        <div class="field">
+          <label for="reg-email">Почта</label>
+          <input id="reg-email" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль (минимум 6 символов)</label>
+          <input id="reg-pass" name="password" type="password" required minlength="6">
+        </div>
+        <div class="field">
+          <label for="reg-hero">Имя героя</label>
+          <input id="reg-hero" name="hero_name" required maxlength="50">
+        </div>
+        <div class="field">
+          <label for="reg-class">Класс героя</label>
+          <select id="reg-class" name="hero_class">
+            <option value="warrior">⚔️ Воин</option>
+            <option value="mage">🔮 Маг</option>
+            <option value="rogue">🗡️ Разбойник</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit">Создать героя</button>
+      </form>
+
+      <p class="switch-form">
+        <span id="switch-text">Нет аккаунта?</span>
+        <button id="switch-btn" class="btn-link" type="button">Зарегистрироваться</button>
+      </p>
+    </div>
+  </div>
+
+  <div id="toast-root"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+  </script>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
