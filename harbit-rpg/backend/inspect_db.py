@@ -3,6 +3,7 @@ import os
 import sys
 import pyodbc
 
+# Разрешаем импорт соседних модулей (db.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from db import CONN_STR, DB_PATH

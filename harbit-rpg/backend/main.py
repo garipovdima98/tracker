@@ -25,9 +25,13 @@ app.include_router(achievements.router, prefix="/api")
 app.include_router(cron.router, prefix="/api")
 app.include_router(quests.router, prefix="/api")
 
-
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="static")
+
+if os.path.exists(FRONTEND_DIR):
+    print(f"✅ Папка frontend найдена: {FRONTEND_DIR}")
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="static")
+else:
+    print(f"❌ ОШИБКА: Папка frontend НЕ найдена по пути: {FRONTEND_DIR}")
 
 # ⭐ Ежедневный сброс в 00:05
 scheduler = BackgroundScheduler(timezone="Europe/Moscow")

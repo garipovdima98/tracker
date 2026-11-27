@@ -51,13 +51,14 @@ def register(data: RegisterIn, response: Response):
 
 @router.post("/login")
 def login(data: LoginIn, response: Response):
+    # ⭐ Ищем по логину ИЛИ по почте
     row = read_one(
         "SELECT Код_пользователя AS uid, Пароль AS pwd "
-        "FROM [Пользователи] WHERE Логин=?",
-        (data.login,),
+        "FROM [Пользователи] WHERE Логин=? OR Почта=?",
+        (data.login, data.login), # Передаем введенное значение дважды
     )
     if not row or not verify_password(data.password, row["pwd"]):
-        raise HTTPException(401, "Неверный логин или пароль")
+        raise HTTPException(401, "Неверный логин/почта или пароль")
 
     response.set_cookie(
         SESSION_COOKIE, make_session(row["uid"]),

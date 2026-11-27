@@ -3,8 +3,9 @@ import os
 import threading
 import pyodbc
 
-# ⚠️ Путь к твоей БД
-DB_PATH = r"G:\harbit-rpg\data\habit_rpg.accdb"
+# Умный поиск корня проекта (папка, где лежат backend и frontend)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(BASE_DIR, "data", "habit_rpg.accdb")
 
 CONN_STR = (
     r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};"
@@ -17,8 +18,9 @@ _write_lock = threading.Lock()
 def get_conn(autocommit: bool = False) -> pyodbc.Connection:
     if not os.path.exists(DB_PATH):
         raise FileNotFoundError(
-            f"Файл БД не найден: {DB_PATH}\n"
-            f"Проверь имя файла в G:\\harbit-rpg\\data\\"
+            f"❌ Файл БД не найден!\n"
+            f"Ожидаемый путь: {DB_PATH}\n"
+            f"Пожалуйста, положите файл habit_rpg.accdb в папку data."
         )
     return pyodbc.connect(CONN_STR, autocommit=autocommit)
 
